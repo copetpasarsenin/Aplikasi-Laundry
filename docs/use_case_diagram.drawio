@@ -1,0 +1,263 @@
+<mxfile host="app.diagrams.net" modified="2026-02-06T12:00:00.000Z" agent="5.0" etag="usecase" version="21.0.0" type="device">
+  <diagram name="Use Case Diagram" id="use-case-laundry">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- System Boundary -->
+        <mxCell id="system" value="Sistem Informasi Laundry" style="shape=umlFrame;whiteSpace=wrap;html=1;width=200;height=30;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="900" height="800" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== ACTORS ==================== -->
+        <!-- Pelanggan Actor -->
+        <mxCell id="actor_pelanggan" value="Pelanggan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="280" width="40" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Administrator Actor -->
+        <mxCell id="actor_admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="40" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== USE CASES - KOLOM 1 (Pelanggan Utama) ==================== -->
+        <mxCell id="uc_login" value="Login" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="80" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_register" value="Register" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="150" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_alamat" value="Kelola Alamat" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="220" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_pesan" value="Buat Pesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="290" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_batal" value="Batalkan Pesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="360" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_track" value="Tracking Pesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="430" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_riwayat" value="Lihat Riwayat Pesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="500" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== USE CASES - KOLOM 2 (Include dari Buat Pesanan) ==================== -->
+        <mxCell id="uc_layanan" value="Pilih Layanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="220" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_input" value="Input Data Pelanggan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="290" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_metode" value="Pilih Metode Pembayaran" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="360" width="160" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== USE CASES - KOLOM 3 (Extend) ==================== -->
+        <mxCell id="uc_voucher" value="Gunakan Voucher" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="220" width="130" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_midtrans" value="Bayar via Midtrans" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="290" width="130" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_invoice" value="Download Invoice PDF" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="360" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_review" value="Beri Review" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="430" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== USE CASES - ADMIN ==================== -->
+        <mxCell id="uc_konfirmasi" value="Konfirmasi Pembayaran Tunai" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="580" width="180" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_export" value="Export Laporan Excel" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="650" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_kvoucher" value="Kelola Voucher" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="720" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_dashboard" value="Lihat Dashboard" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="450" y="650" width="130" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_status" value="Update Status Cucian" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="450" y="720" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="uc_notif" value="Kirim Notifikasi" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="720" width="120" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== CONNECTIONS - PELANGGAN ==================== -->
+        <mxCell id="line_p_login" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_login">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_register" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_register">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_alamat" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_alamat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_pesan" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_pesan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_batal" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_batal">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_track" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_track">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_p_riwayat" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_pelanggan" target="uc_riwayat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== CONNECTIONS - ADMIN ==================== -->
+        <mxCell id="line_a_login" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_login">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_a_konfirmasi" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_konfirmasi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_a_export" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_export">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_a_kvoucher" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_kvoucher">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_a_dashboard" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_dashboard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="line_a_status" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== INCLUDE RELATIONSHIPS ==================== -->
+        <mxCell id="inc_layanan" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_pesan" target="uc_layanan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_layanan_label" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="inc_layanan">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="inc_input" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_pesan" target="uc_input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_input_label" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="inc_input">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="inc_metode" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_pesan" target="uc_metode">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_metode_label" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="inc_metode">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="inc_notif" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_status" target="uc_notif">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_notif_label" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="inc_notif">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <!-- ==================== EXTEND RELATIONSHIPS ==================== -->
+        <mxCell id="ext_voucher" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_voucher" target="uc_pesan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_voucher_label" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="ext_voucher">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="ext_midtrans" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_midtrans" target="uc_pesan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_midtrans_label" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="ext_midtrans">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="ext_invoice" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_invoice" target="uc_track">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_invoice_label" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="ext_invoice">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="ext_review" style="endArrow=open;html=1;dashed=1;strokeWidth=1;endFill=0;" edge="1" parent="1" source="uc_review" target="uc_riwayat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_review_label" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" vertex="1" connectable="0" parent="ext_review">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint y="-10" as="offset"/></mxGeometry>
+        </mxCell>
+        
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend_title" value="Legend:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="60" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_blue" value="" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="900" y="105" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_blue_text" value="Pelanggan Use Case" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="102" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_yellow" value="" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="900" y="125" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_yellow_text" value="Main Use Case" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="122" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_green" value="" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="900" y="145" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_green_text" value="Include Use Case" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="142" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_purple" value="" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="900" y="165" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_purple_text" value="Extend Use Case" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="162" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_red" value="" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="900" y="185" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_red_text" value="Admin Use Case" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="182" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
