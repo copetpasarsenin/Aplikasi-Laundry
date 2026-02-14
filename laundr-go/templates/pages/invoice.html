@@ -1,0 +1,137 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice #{{.transaction.ID}}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            padding: 40px;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #6366f1;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #6366f1;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .total {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #6366f1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🧺 Laundr App</h1>
+        <p>Invoice / Bukti Pembayaran</p>
+    </div>
+    <table>
+        <tr>
+            <td><strong>No. Invoice</strong></td>
+            <td>INV-{{.transaction.ID}}</td>
+        </tr>
+        <tr>
+            <td><strong>Tanggal</strong></td>
+            <td>{{.transaction.CreatedAt.Format "02 January 2006, 15:04 WIB"}}</td>
+        </tr>
+        <tr>
+            <td><strong>Pelanggan</strong></td>
+            <td>{{.transaction.CustomerName}}</td>
+        </tr>
+        <tr>
+            <td><strong>No. HP</strong></td>
+            <td>{{.transaction.CustomerPhone}}</td>
+        </tr>
+        <tr>
+            <td><strong>Tipe</strong></td>
+            <td>{{.transaction.Type}}</td>
+        </tr>
+        <tr>
+            <td><strong>Metode Bayar</strong></td>
+            <td>{{.transaction.PaymentMethod}}</td>
+        </tr>
+    </table>
+    <h3>Detail Layanan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Layanan</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .items}}
+            <tr>
+                <td>{{.ServiceName}}</td>
+                <td>Rp {{printf "%.0f" .Price}}</td>
+                <td>{{.Qty}}</td>
+                <td>Rp {{printf "%.0f" .Subtotal}}</td>
+            </tr>
+            {{end}}
+            {{if gt .transaction.DiscountAmount 0}}
+            <tr>
+                <td colspan="3"><em>Diskon ({{.transaction.VoucherCode}})</em></td>
+                <td>-Rp {{printf "%.0f" .transaction.DiscountAmount}}</td>
+            </tr>
+            {{end}}
+            <tr>
+                <td colspan="3" class="total">TOTAL</td>
+                <td class="total">Rp {{printf "%.0f" .transaction.TotalPrice}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="footer">
+        <p>Terima kasih telah menggunakan Laundr App!</p>
+        <p><em>Invoice ini dicetak otomatis dan sah tanpa tanda tangan.</em></p>
+    </div>
+    <script>window.print();</script>
+</body>
+
+</html>
+{{end}}

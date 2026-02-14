@@ -1,0 +1,109 @@
+{{define "content"}}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="section-title" style="font-size:1.8rem"><i class="fas fa-cog me-2"></i>Admin Dashboard</h2>
+            <p class="section-sub mb-0">Kelola pesanan dan pantau performa bisnis</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/admin/vouchers" class="btn btn-outline-app"><i class="fas fa-ticket-alt me-1"></i> Voucher</a>
+            <a href="/admin/export" class="btn btn-primary-app"><i class="fas fa-file-excel me-1"></i> Export</a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card purple">
+                <div class="mb-2" style="font-size:2rem">📦</div>
+                <h3 class="fw-black mb-0">{{.totalTransactions}}</h3>
+                <small style="opacity:0.8">Total Transaksi</small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card green">
+                <div class="mb-2" style="font-size:2rem">💰</div>
+                <h3 class="fw-black mb-0">Rp {{printf "%.0f" .income}}</h3>
+                <small style="opacity:0.8">Pendapatan</small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card blue">
+                <div class="mb-2" style="font-size:2rem">⏳</div>
+                <h3 class="fw-black mb-0">{{.pendingOrders}}</h3>
+                <small style="opacity:0.8">Pesanan Pending</small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card orange">
+                <div class="mb-2" style="font-size:2rem">👥</div>
+                <h3 class="fw-black mb-0">{{.totalCustomers}}</h3>
+                <small style="opacity:0.8">Total Pelanggan</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="glass-card p-4">
+        <h5 class="fw-bold mb-3"><i class="fas fa-list me-2"></i>Daftar Transaksi</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>#</th>
+                        <th>Pelanggan</th>
+                        <th>Layanan</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Pembayaran</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{range .recentTransactions}}
+                    <tr>
+                        <td class="fw-bold">#{{.ID}}</td>
+                        <td>
+                            <div class="fw-bold">{{.CustomerName}}</div>
+                            <small class="text-muted">{{.CustomerPhone}}</small>
+                        </td>
+                        <td>{{if .Service}}{{.Service.Name}}{{end}} × {{.Qty}}</td>
+                        <td class="fw-bold" style="color:var(--primary)">Rp {{printf "%.0f" .TotalPrice}}</td>
+                        <td>
+                            <form action="/admin/transaction/{{.ID}}?_method=PATCH" method="POST" class="d-inline">
+                                <select name="status" class="form-select form-select-sm"
+                                    style="width:auto;border-radius:10px;font-weight:600;font-size:0.8rem"
+                                    onchange="this.form.submit()">
+                                    <option value="pending" {{if eq .Status "pending" }}selected{{end}}>⏳ Pending
+                                    </option>
+                                    <option value="process" {{if eq .Status "process" }}selected{{end}}>🧼 Proses
+                                    </option>
+                                    <option value="done" {{if eq .Status "done" }}selected{{end}}>✅ Selesai</option>
+                                    <option value="taken" {{if eq .Status "taken" }}selected{{end}}>👋 Diambil</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="/admin/transaction/{{.ID}}/payment?_method=PATCH" method="POST"
+                                class="d-inline">
+                                <select name="payment_status" class="form-select form-select-sm"
+                                    style="width:auto;border-radius:10px;font-weight:600;font-size:0.8rem"
+                                    onchange="this.form.submit()">
+                                    <option value="1" {{if eq .PaymentStatus "1" }}selected{{end}}>⏳ Belum Bayar
+                                    </option>
+                                    <option value="2" {{if eq .PaymentStatus "2" }}selected{{end}}>✅ Lunas</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="/tracking?id={{.ID}}" class="btn btn-sm btn-outline-app" title="Detail"><i
+                                    class="fas fa-eye"></i></a>
+                        </td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{end}}

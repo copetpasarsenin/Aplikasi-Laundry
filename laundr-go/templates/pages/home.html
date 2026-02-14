@@ -1,0 +1,513 @@
+{{define "content"}}
+<!-- Hero Section -->
+<div class="hero">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="container position-relative" style="z-index:10">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                <div class="hero-badge">
+                    <span class="pulse"></span> Laundry Terpercaya
+                </div>
+                <h1>Cucian Bersih,<br><span class="gradient">Hidup Lebih Santai.</span></h1>
+                <p class="lead">Teknologi cuci modern dengan deterjen premium. Kami jemput, cuci, dan antar kembali
+                    pakaian Anda dalam kondisi suci hama dan wangi.</p>
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start mt-4">
+                    <a href="#reservasi" class="btn btn-hero btn-hero-primary">🧺 Mulai Laundry</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="animate-float">
+                    <div class="glass-card p-5 mx-auto" style="max-width:420px">
+                        <div style="font-size:5rem;margin-bottom:16px">🧺</div>
+                        <h3 class="fw-bold mb-2">Laundry U9</h3>
+                        <p class="text-muted">Premium laundry service sejak hari pertama</p>
+                        <div class="d-flex justify-content-around mt-4">
+                            <div class="text-center">
+                                <div class="fw-black" style="font-size:1.5rem;color:var(--primary)">⚡</div>
+                                <small class="fw-bold text-muted">Super Cepat</small>
+                            </div>
+                            <div class="text-center">
+                                <div class="fw-black" style="font-size:1.5rem;color:var(--success)">🏷️</div>
+                                <small class="fw-bold text-muted">Harga Teman</small>
+                            </div>
+                            <div class="text-center">
+                                <div class="fw-black" style="font-size:1.5rem;color:var(--warning)">🌟</div>
+                                <small class="fw-bold text-muted">Kualitas Top</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Voucher Banner -->
+{{if .activeVouchers}}
+<div
+    style="background:linear-gradient(135deg, #7c3aed, #4f46e5, #3b82f6);padding:32px 0;position:relative;overflow:hidden">
+    <div
+        style="position:absolute;top:-40px;left:-40px;width:160px;height:160px;background:white;border-radius:50%;filter:blur(60px);opacity:0.15">
+    </div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-5 text-white mb-3 mb-md-0">
+                <p class="fw-bold text-uppercase small mb-1" style="letter-spacing:2px;opacity:0.8">🎉 Promo Spesial</p>
+                <h3 class="fw-black m-0">Gunakan Voucher & Hemat!</h3>
+            </div>
+            <div class="col-md-5">
+                <div class="d-flex flex-wrap gap-3">
+                    {{range .activeVouchers}}
+                    <div
+                        style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,0.25);min-width:180px">
+                        <p class="text-white-50 small mb-1 fw-medium">
+                            {{if eq .DiscountType "percent"}}Diskon {{printf "%.0f" .DiscountValue}}%{{else}}Potongan Rp
+                            {{printf "%.0f" .DiscountValue}}{{end}}
+                        </p>
+                        <code
+                            style="background:white;color:var(--primary);font-weight:900;font-size:1.1rem;padding:4px 12px;border-radius:8px;letter-spacing:2px">{{.Code}}</code>
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+            <div class="col-md-2 text-end">
+                <a href="/vouchers" class="btn btn-light fw-bold px-4 py-2 rounded-3">Lihat Semua →</a>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+<!-- Services Section -->
+<div class="service-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Layanan Lengkap</h2>
+            <p class="section-sub">Klik layanan untuk menambahkan ke pesanan Anda</p>
+        </div>
+        <div class="row g-4">
+            {{range .services}}
+            <div class="col-6 col-lg-3">
+                <div class="service-card" onclick="addServiceFromCard({{.ID}}, '{{.Name}}', {{.Price}})">
+                    <div class="add-badge">+ Tambah</div>
+                    <span class="emoji">{{serviceEmoji .Name}}</span>
+                    <h4>{{.Name}}</h4>
+                    <div class="unit-label">Mulai Dari</div>
+                    <div class="price">Rp {{printf "%.0f" .Price}}<small>/{{.Unit}}</small></div>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</div>
+
+<!-- Order Form or Guest CTA -->
+{{if .user}}
+<!-- Order Form (Logged In) -->
+<div id="reservasi" class="order-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-lg-5">
+                    <div class="text-center mb-4">
+                        <h2 class="section-title" style="font-size:1.8rem">Buat Pesanan Baru</h2>
+                        <p class="section-sub">Pilih layanan dari ikon di atas atau tambahkan manual</p>
+                    </div>
+
+                    <form action="/transaction" method="POST" id="orderForm">
+                        <input type="hidden" name="items_json" id="itemsJson">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nama Pelanggan</label>
+                                <input type="text" class="form-control" name="customer_name" value="{{.userName}}"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nomor WhatsApp</label>
+                                <input type="text" class="form-control" name="customer_phone" placeholder="08..."
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Add Service -->
+                        <div class="mb-3">
+                            <label class="form-label">Tambah Layanan</label>
+                            <div class="d-flex gap-2">
+                                <select class="form-select" id="serviceSelect">
+                                    <option value="">-- Pilih Layanan --</option>
+                                    {{range .services}}
+                                    <option value="{{.ID}}" data-name="{{.Name}}" data-price="{{.Price}}">{{.Name}} - Rp
+                                        {{printf "%.0f" .Price}}</option>
+                                    {{end}}
+                                </select>
+                                <button type="button" class="btn btn-primary-app d-flex align-items-center gap-2"
+                                    onclick="addFromSelect()">
+                                    <i class="fas fa-plus"></i> Tambah
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Voucher -->
+                        <div class="mb-3">
+                            <label class="form-label">Kode Voucher</label>
+                            <div class="d-flex gap-2">
+                                <input type="text" class="form-control text-uppercase" id="voucherCodeInput"
+                                    placeholder="Masukkan kode voucher">
+                                <input type="hidden" name="voucher_code" id="voucherCodeHidden">
+                                <input type="hidden" name="discount_amount" id="discountAmountHidden" value="0">
+                                <button type="button" class="btn btn-primary-app" id="voucherBtn"
+                                    onclick="checkVoucher()">Gunakan</button>
+                            </div>
+                            <div id="voucherMsg" class="small fw-bold mt-1"></div>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="mb-3">
+                            <label class="form-label">Daftar Layanan Dipilih</label>
+                            <div id="cartEmpty"
+                                style="background:var(--slate-50);border-radius:14px;padding:32px;text-align:center;border:2px dashed var(--slate-200)">
+                                <div style="font-size:2.5rem;margin-bottom:8px">🧺</div>
+                                <p class="fw-medium text-muted mb-0">Belum ada layanan dipilih</p>
+                                <small class="text-muted">Klik layanan di atas atau pilih dari dropdown</small>
+                            </div>
+                            <div id="cartItems" class="d-none"></div>
+                            <div id="cartTotal"
+                                class="d-none p-3 text-white d-flex justify-content-between align-items-center mt-2"
+                                style="background:linear-gradient(135deg, var(--primary), #7c3aed);border-radius:14px">
+                                <div>
+                                    <p class="small mb-0" style="opacity:0.8">Total Pesanan</p>
+                                    <p class="small mb-0" style="opacity:0.6" id="cartCount">0 layanan</p>
+                                </div>
+                                <p class="fw-black mb-0" style="font-size:1.4rem" id="grandTotalDisplay">Rp 0</p>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Type -->
+                        <div class="mb-3">
+                            <label class="form-label">Metode Pengantaran</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="radio" name="type" value="dropoff" id="typeDropoff" class="d-none"
+                                        checked>
+                                    <label for="typeDropoff" class="d-block p-3 text-center border rounded-3"
+                                        style="cursor:pointer;border-width:2px !important" id="labelDropoff">
+                                        <div style="font-size:1.5rem">🏢</div>
+                                        <div class="fw-bold small">Datang ke Outlet</div>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" name="type" value="pickup_delivery" id="typePickup"
+                                        class="d-none">
+                                    <label for="typePickup" class="d-block p-3 text-center border rounded-3"
+                                        style="cursor:pointer;border-width:2px !important" id="labelPickup">
+                                        <div style="font-size:1.5rem">🚚</div>
+                                        <div class="fw-bold small">Antar Jemput</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="addressField" class="mb-3 d-none">
+                            <label class="form-label">Alamat Pengantaran</label>
+                            <textarea class="form-control" name="address" rows="3"
+                                placeholder="Tulis alamat lengkap..."></textarea>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="mb-4">
+                            <label class="form-label">Metode Pembayaran</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="radio" name="payment_method" value="cash" id="payCash" class="d-none"
+                                        checked>
+                                    <label for="payCash" class="d-block p-3 text-center border rounded-3"
+                                        style="cursor:pointer;border-width:2px !important" id="labelCash">
+                                        <div style="font-size:1.8rem">💵</div>
+                                        <div class="fw-bold small">Tunai</div>
+                                        <div class="text-muted" style="font-size:0.7rem">Bayar di tempat</div>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" name="payment_method" value="epayment" id="payOnline"
+                                        class="d-none">
+                                    <label for="payOnline" class="d-block p-3 text-center border rounded-3"
+                                        style="cursor:pointer;border-width:2px !important" id="labelOnline">
+                                        <div style="font-size:1.8rem">📱</div>
+                                        <div class="fw-bold small">E-Payment</div>
+                                        <div class="text-muted" style="font-size:0.7rem">QRIS, Transfer, dll</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn btn-dark-app w-100" disabled>
+                            Pilih Layanan Terlebih Dahulu
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{else}}
+<!-- Guest CTA -->
+<div id="reservasi" class="order-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="glass-card p-5 text-center">
+                    <div style="font-size:4rem;margin-bottom:16px">🔒</div>
+                    <h2 class="fw-black mb-2">Ingin Membuat Pesanan?</h2>
+                    <p class="text-muted mb-4">Silakan masuk ke akun Anda terlebih dahulu untuk membuat pesanan laundry.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="/login" class="btn btn-hero btn-hero-primary">Masuk Akun</a>
+                        <a href="/register" class="btn btn-outline-app">Daftar Akun Baru</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+
+<!-- Reviews Section -->
+<div style="padding:80px 0;background:white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-uppercase fw-bold small" style="color:var(--primary);letter-spacing:3px">Review
+                Pelanggan</span>
+            <h2 class="section-title mt-2">Kata Mereka Tentang Kami 💬</h2>
+        </div>
+        <div class="row g-4">
+            {{if .reviews}}
+            {{range .reviews}}
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="text-warning mb-3">
+                        {{range seq .Rating}}★ {{end}}{{range seq (sub 5 .Rating)}}☆ {{end}}
+                    </div>
+                    <p class="text-muted mb-4" style="line-height:1.8">"{{if .Comment}}{{.Comment}}{{else}}Pelayanan
+                        sangat memuaskan!{{end}}"</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar" style="background:rgba(99,102,241,0.1);color:var(--primary)">
+                            {{if .User}}{{slice .User.Name 0 1}}{{else}}U{{end}}
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">{{if .User}}{{.User.Name}}{{else}}Pelanggan{{end}}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{end}}
+            {{else}}
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="text-warning mb-3">★ ★ ★ ★ ★</div>
+                    <p class="text-muted mb-4" style="line-height:1.8">"Hasil cuci bersih wangi, pelayanan ramah, dan
+                        tepat waktu. Sangat recommended!"</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar" style="background:rgba(139,92,246,0.1);color:var(--secondary)">A</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Andi Saputra</h6><small class="text-muted">2 hari yang lalu</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="text-warning mb-3">★ ★ ★ ★ ★</div>
+                    <p class="text-muted mb-4" style="line-height:1.8">"Layanan antar jemput sangat membantu! Cucian
+                        selalu bersih dan wangi."</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar" style="background:rgba(16,185,129,0.1);color:var(--success)">S</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Sari Dewi</h6><small class="text-muted">5 hari yang lalu</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="text-warning mb-3">★ ★ ★ ★ ☆</div>
+                    <p class="text-muted mb-4" style="line-height:1.8">"Harga terjangkau dengan kualitas premium. Sudah
+                        jadi langganan!"</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar" style="background:rgba(245,158,11,0.1);color:var(--warning)">B</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Budi Hartono</h6><small class="text-muted">1 minggu yang
+                                lalu</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script>
+    // ====== CART STATE ======
+    let items = [];
+    let voucherApplied = false;
+    let discountAmount = 0;
+
+    function formatRp(n) { return 'Rp ' + new Intl.NumberFormat('id-ID').format(n); }
+
+    function addServiceFromCard(id, name, price) {
+        const existing = items.find(i => i.id === id);
+        if (existing) { existing.qty++; } else { items.push({ id, name, price, qty: 1 }); }
+        renderCart();
+        document.getElementById('reservasi')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function addFromSelect() {
+        const sel = document.getElementById('serviceSelect');
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt.value) return;
+        addServiceFromCard(parseInt(opt.value), opt.dataset.name, parseFloat(opt.dataset.price));
+        sel.value = '';
+    }
+
+    function removeItem(idx) { items.splice(idx, 1); renderCart(); }
+
+    function updateQty(idx, val) {
+        if (val < 1) val = 1;
+        items[idx].qty = val;
+        renderCart();
+    }
+
+    function getSubtotal() { return items.reduce((s, i) => s + i.price * i.qty, 0); }
+    function getGrandTotal() { let t = getSubtotal() - discountAmount; return t < 0 ? 0 : t; }
+
+    function renderCart() {
+        const empty = document.getElementById('cartEmpty');
+        const list = document.getElementById('cartItems');
+        const total = document.getElementById('cartTotal');
+        const btn = document.getElementById('submitBtn');
+        const jsonInput = document.getElementById('itemsJson');
+
+        if (items.length === 0) {
+            empty.classList.remove('d-none');
+            list.classList.add('d-none');
+            total.classList.add('d-none');
+            btn.disabled = true;
+            btn.textContent = 'Pilih Layanan Terlebih Dahulu';
+            jsonInput.value = '[]';
+            return;
+        }
+
+        empty.classList.add('d-none');
+        list.classList.remove('d-none');
+        total.classList.remove('d-none');
+        total.style.display = 'flex';
+        btn.disabled = false;
+        btn.innerHTML = `Konfirmasi Pesanan (${items.length} Layanan)`;
+
+        // Build cart items HTML
+        let html = '';
+        items.forEach((it, idx) => {
+            html += `<div class="d-flex align-items-center gap-3 p-3 mb-2" style="background:var(--slate-50);border-radius:12px;border:1px solid var(--slate-100)">
+                <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-0">${it.name}</h6>
+                    <small class="text-muted">${formatRp(it.price)} / unit</small>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" style="width:32px;height:32px;padding:0" onclick="updateQty(${idx}, ${it.qty - 1})">−</button>
+                    <input type="number" value="${it.qty}" min="1" style="width:50px;text-align:center;border:1px solid var(--slate-200);border-radius:8px;padding:4px" onchange="updateQty(${idx}, parseInt(this.value)||1)">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" style="width:32px;height:32px;padding:0" onclick="updateQty(${idx}, ${it.qty + 1})">+</button>
+                </div>
+                <div class="text-end" style="min-width:100px">
+                    <small class="text-muted">Subtotal</small>
+                    <div class="fw-black" style="color:var(--primary)">${formatRp(it.price * it.qty)}</div>
+                </div>
+                <button type="button" class="btn btn-sm" style="color:var(--danger)" onclick="removeItem(${idx})"><i class="fas fa-times"></i></button>
+            </div>`;
+        });
+        list.innerHTML = html;
+
+        document.getElementById('cartCount').textContent = items.length + ' layanan';
+        document.getElementById('grandTotalDisplay').textContent = formatRp(getGrandTotal());
+
+        // Update hidden JSON
+        jsonInput.value = JSON.stringify(items.map(i => ({ service_id: i.id, qty: i.qty })));
+    }
+
+    // ====== VOUCHER ======
+    async function checkVoucher() {
+        const code = document.getElementById('voucherCodeInput').value;
+        const msg = document.getElementById('voucherMsg');
+        if (!code) return;
+
+        if (voucherApplied) { removeVoucher(); return; }
+
+        try {
+            const fd = new FormData();
+            fd.append('code', code);
+            fd.append('total', getSubtotal().toString());
+            const res = await fetch('/voucher/check', { method: 'POST', body: fd });
+            const data = await res.json();
+
+            if (data.valid) {
+                voucherApplied = true;
+                discountAmount = data.discount;
+                document.getElementById('voucherCodeHidden').value = code;
+                document.getElementById('discountAmountHidden').value = discountAmount;
+                document.getElementById('voucherBtn').textContent = 'Hapus';
+                document.getElementById('voucherBtn').style.background = 'var(--danger)';
+                document.getElementById('voucherCodeInput').setAttribute('disabled', 'true');
+                msg.innerHTML = `<span style="color:var(--success)">✅ ${data.message} (Hemat: ${formatRp(data.discount)})</span>`;
+            } else {
+                msg.innerHTML = `<span style="color:var(--danger)">❌ ${data.message}</span>`;
+            }
+            renderCart();
+        } catch (e) {
+            msg.innerHTML = `<span style="color:var(--danger)">❌ Terjadi kesalahan</span>`;
+        }
+    }
+
+    function removeVoucher() {
+        voucherApplied = false;
+        discountAmount = 0;
+        document.getElementById('voucherCodeInput').value = '';
+        document.getElementById('voucherCodeInput').removeAttribute('disabled');
+        document.getElementById('voucherCodeHidden').value = '';
+        document.getElementById('discountAmountHidden').value = '0';
+        document.getElementById('voucherBtn').textContent = 'Gunakan';
+        document.getElementById('voucherBtn').style.background = 'var(--primary)';
+        document.getElementById('voucherMsg').innerHTML = '';
+        renderCart();
+    }
+
+    // ====== RADIO STYLING ======
+    function setupRadio(name) {
+        document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+            r.addEventListener('change', () => {
+                document.querySelectorAll(`input[name="${name}"]`).forEach(r2 => {
+                    r2.nextElementSibling.style.borderColor = '#e2e8f0';
+                    r2.nextElementSibling.style.background = 'white';
+                });
+                const label = r.nextElementSibling;
+                label.style.borderColor = 'var(--primary)';
+                label.style.background = 'rgba(99,102,241,0.05)';
+            });
+            if (r.checked) { r.nextElementSibling.style.borderColor = 'var(--primary)'; r.nextElementSibling.style.background = 'rgba(99,102,241,0.05)'; }
+        });
+    }
+
+    // ====== DELIVERY TYPE TOGGLE ======
+    document.querySelectorAll('input[name="type"]')?.forEach(r => {
+        r.addEventListener('change', () => {
+            document.getElementById('addressField').classList.toggle('d-none', r.value !== 'pickup_delivery');
+        });
+    });
+
+    // Init
+    setupRadio('type');
+    setupRadio('payment_method');
+</script>
+{{end}}

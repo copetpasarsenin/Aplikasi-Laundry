@@ -1,0 +1,29 @@
+{{define "content"}}
+<div class="glass-card mx-auto p-4 p-lg-5" style="max-width:480px;margin-top:60px;margin-bottom:60px">
+    <div class="text-center mb-4">
+        <div style="font-size:3rem;margin-bottom:8px">🔐</div>
+        <h3 class="fw-black">Masuk Akun</h3>
+        <p class="text-muted">Selamat datang kembali di Laundr App</p>
+    </div>
+
+    {{if .error}}
+    <div class="alert alert-danger rounded-3 border-0" style="background:#fee2e2;color:#991b1b">
+        <i class="fas fa-exclamation-circle me-1"></i> {{.error}}
+    </div>
+    {{end}}
+
+    <form action="/login" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="nama@email.com" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+        </div>
+        <button type="submit" class="btn btn-dark-app w-100 mb-3">Masuk</button>
+        <p class="text-center text-muted">Belum punya akun? <a href="/register" class="fw-bold"
+                style="color:var(--primary)">Daftar</a></p>
+    </form>
+</div>
+{{end}}

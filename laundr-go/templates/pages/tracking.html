@@ -1,0 +1,156 @@
+{{define "content"}}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h2 class="section-title" style="font-size:1.8rem"><i class="fas fa-search me-2"></i>Lacak Pesanan</h2>
+                <p class="section-sub">Masukkan nomor pesanan untuk melihat status terkini</p>
+            </div>
+
+            <form action="/tracking" method="GET" class="glass-card p-4 mb-4">
+                <div class="d-flex gap-2">
+                    <input type="text" name="id" class="form-control" placeholder="Masukkan No. Pesanan"
+                        value="{{.trackingID}}" required>
+                    <button type="submit" class="btn btn-primary-app"><i class="fas fa-search me-1"></i> Lacak</button>
+                </div>
+            </form>
+
+            {{if .transaction}}
+            {{with .transaction}}
+            <div class="glass-card p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">Pesanan #{{.ID}}</h4>
+                        <small class="text-muted">{{.CreatedAt.Format "02 Jan 2006, 15:04 WIB"}}</small>
+                    </div>
+                    <span class="badge-status {{if eq .Status " pending"}}badge-pending{{else if eq .Status "process"
+                        }}badge-process{{else if eq .Status "done" }}badge-done{{else if eq .Status "taken"
+                        }}badge-taken{{else}}badge-cancelled{{end}}">
+                        {{if eq .Status "pending"}}⏳ Menunggu{{else if eq .Status "process"}}🧼 Diproses{{else if eq
+                        .Status "done"}}✅ Selesai{{else if eq .Status "taken"}}👋 Diambil{{else}}❌ Dibatalkan{{end}}
+                    </span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="p-3" style="background:var(--slate-50);border-radius:12px">
+                            <small class="text-muted fw-bold">Pelanggan</small>
+                            <div class="fw-bold">{{.CustomerName}}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3" style="background:var(--slate-50);border-radius:12px">
+                            <small class="text-muted fw-bold">No. HP</small>
+                            <div class="fw-bold">{{.CustomerPhone}}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3" style="background:var(--slate-50);border-radius:12px">
+                            <small class="text-muted fw-bold">Tipe Pengantaran</small>
+                            <div class="fw-bold">{{if eq .Type "dropoff"}}🏢 Datang ke Outlet{{else}}🚚 Antar
+                                Jemput{{end}}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3" style="background:var(--slate-50);border-radius:12px">
+                            <small class="text-muted fw-bold">Metode Bayar</small>
+                            <div class="fw-bold">{{if eq .PaymentMethod "cash"}}💵 Tunai{{else}}📱 E-Payment{{end}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{if .Service}}
+                <div class="p-3 mb-3" style="background:var(--slate-50);border-radius:12px">
+                    <small class="text-muted fw-bold">Layanan</small>
+                    <div class="fw-bold">{{.Service.Name}} × {{.Qty}}</div>
+                </div>
+                {{end}}
+
+                {{if gt .DiscountAmount 0}}
+                <div class="p-3 mb-3" style="background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0">
+                    <div class="d-flex justify-content-between">
+                        <span class="text-success fw-bold">🎟️ Voucher: {{.VoucherCode}}</span>
+                        <span class="fw-bold text-success">-Rp {{printf "%.0f" .DiscountAmount}}</span>
+                    </div>
+                </div>
+                {{end}}
+
+                <div class="p-3 mb-4 d-flex justify-content-between align-items-center"
+                    style="background:linear-gradient(135deg, var(--primary), #7c3aed);border-radius:12px;color:white">
+                    <span class="fw-bold">Total Pembayaran</span>
+                    <span class="fw-black" style="font-size:1.4rem">Rp {{printf "%.0f" .TotalPrice}}</span>
+                </div>
+
+                <!-- Payment Status -->
+                <div class="p-3 mb-3" style="background:var(--slate-50);border-radius:12px">
+                    <small class="text-muted fw-bold">Status Pembayaran</small>
+                    <div class="fw-bold">
+                        {{if eq .PaymentStatus "1"}}⏳ Belum Dibayar{{else if eq .PaymentStatus "2"}}✅ Sudah
+                        Dibayar{{else if eq .PaymentStatus "3"}}❌ Dibatalkan{{else}}⏳ Menunggu{{end}}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex flex-wrap gap-2">
+                    {{if and (eq .PaymentStatus "1") (eq .PaymentMethod "epayment")}}
+                    {{if .SnapToken}}
+                    <button type="button" class="btn btn-primary-app" onclick="payWithSnap('{{.SnapToken}}')">
+                        <i class="fas fa-credit-card me-1"></i> Bayar Sekarang
+                    </button>
+                    {{end}}
+                    {{end}}
+
+                    {{if and (eq .PaymentStatus "1") (eq .PaymentMethod "cash")}}
+                    <form action="/tracking/paid/{{.ID}}" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-primary-app"><i class="fas fa-check me-1"></i> Tandai Sudah
+                            Bayar</button>
+                    </form>
+                    {{end}}
+
+                    {{if eq .Status "pending"}}
+                    <form action="/tracking/cancel/{{.ID}}" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger"
+                            onclick="return confirm('Yakin batalkan pesanan?')">
+                            <i class="fas fa-times me-1"></i> Batalkan
+                        </button>
+                    </form>
+                    {{end}}
+
+                    <a href="/tracking/print/{{.ID}}" target="_blank" class="btn btn-outline-app">
+                        <i class="fas fa-print me-1"></i> Cetak Invoice
+                    </a>
+                </div>
+            </div>
+            {{end}}
+            {{else if .trackingID}}
+            <div class="glass-card p-5 text-center">
+                <div style="font-size:3rem;margin-bottom:12px">🔍</div>
+                <h5 class="fw-bold">Pesanan Tidak Ditemukan</h5>
+                <p class="text-muted">Pesanan #{{.trackingID}} tidak ditemukan. Periksa kembali nomor pesanan Anda.</p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+{{if .transaction}}
+{{with .transaction}}
+{{if and (eq .PaymentMethod "epayment") .SnapToken}}
+<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key=""></script>
+<script>
+    function payWithSnap(token) {
+        snap.pay(token, {
+            onSuccess: function (result) { window.location.reload(); },
+            onPending: function (result) { window.location.reload(); },
+            onError: function (result) { alert('Pembayaran gagal'); },
+            onClose: function () { console.log('Snap closed'); }
+        });
+    }
+</script>
+{{end}}
+{{end}}
+{{end}}
+{{end}}

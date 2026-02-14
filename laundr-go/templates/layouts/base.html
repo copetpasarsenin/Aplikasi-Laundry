@@ -1,0 +1,636 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e1b4b;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+
+        * {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--slate-50);
+            color: var(--slate-800);
+        }
+
+        /* Navbar */
+        .navbar-app {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--slate-100);
+            padding: 12px 0;
+        }
+
+        .navbar-app .brand-box {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+
+        .brand-text {
+            font-weight: 800;
+            color: var(--slate-900);
+            font-size: 1.25rem;
+        }
+
+        .brand-sub {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-link-app {
+            color: var(--slate-500);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            padding: 8px 16px !important;
+            border-radius: 12px;
+        }
+
+        .nav-link-app:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .btn-nav {
+            background: var(--slate-900);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-nav:hover {
+            background: var(--slate-800);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span.gradient {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.lead {
+            color: var(--slate-500);
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .btn-hero {
+            padding: 16px 36px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-hero-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-hero-primary:hover {
+            background: #4338ca;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.4);
+        }
+
+        .blob-1,
+        .blob-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(99, 102, 241, 0.15);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(251, 146, 60, 0.15);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        /* Service Cards */
+        .service-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--slate-900);
+        }
+
+        .section-sub {
+            color: var(--slate-400);
+            font-weight: 500;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            border: 2px solid var(--slate-100);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .service-card .emoji {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .emoji {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .service-card h4 {
+            font-weight: 800;
+            color: var(--slate-800);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .service-card .unit-label {
+            display: inline-block;
+            background: var(--slate-50);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .service-card .price {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .service-card .price small {
+            font-size: 0.7rem;
+            color: var(--slate-400);
+            font-weight: 500;
+        }
+
+        .add-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover .add-badge {
+            opacity: 1;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--slate-100);
+        }
+
+        /* Order Form */
+        .order-section {
+            padding: 80px 0;
+            background: var(--slate-50);
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--slate-50);
+            border: none;
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-weight: 500;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .form-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--slate-700);
+        }
+
+        /* Buttons */
+        .btn-primary-app {
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            padding: 14px 28px;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-app:hover {
+            background: #4338ca;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-dark-app {
+            background: var(--slate-900);
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-dark-app:hover {
+            background: var(--slate-800);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline-app {
+            border: 2px solid var(--slate-200);
+            background: white;
+            border-radius: 14px;
+            padding: 14px 28px;
+            font-weight: 700;
+            color: var(--slate-700);
+            transition: all 0.3s;
+        }
+
+        .btn-outline-app:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Status Badges */
+        .badge-status {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-process {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-taken {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .badge-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            border-radius: 20px;
+            padding: 28px;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.purple {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        /* Review Cards */
+        .review-card {
+            background: var(--slate-50);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid var(--slate-100);
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer-app {
+            background: white;
+            border-top: 1px solid var(--slate-100);
+            padding: 48px 0;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            border-radius: 16px;
+            padding: 8px;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 10px 16px;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-app sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+                <div class="brand-box">U9</div>
+                <div>
+                    <span class="brand-text d-block" style="line-height:1">Laundry</span>
+                    <span class="brand-sub">U9</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-app" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-app" href="/tracking">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-app" href="/reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-app" href="/vouchers">Voucher</a></li>
+                    {{if .user}}
+                    <li class="nav-item ms-2">
+                        <span class="text-muted fw-medium d-none d-lg-inline me-2">👋 Halo, {{.userName}}</span>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="btn btn-nav dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> Menu
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end mt-2">
+                            <li><a class="dropdown-item" href="/dashboard"><i
+                                        class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                            <li><a class="dropdown-item" href="/profile/addresses"><i
+                                        class="fas fa-map-marker-alt me-2"></i>Alamat Saya</a></li>
+                            {{if .isAdmin}}<li><a class="dropdown-item" href="/admin"><i
+                                        class="fas fa-cog me-2"></i>Admin Panel</a></li>{{end}}
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form action="/logout" method="POST"><button type="submit"
+                                        class="dropdown-item text-danger"><i
+                                            class="fas fa-sign-out-alt me-2"></i>Logout</button></form>
+                            </li>
+                        </ul>
+                    </li>
+                    {{else}}
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-nav" href="/login"><i class="fas fa-sign-in-alt me-1"></i> Masuk Akun</a>
+                    </li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="fade-in-up">
+        {{template "content" .}}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-app">
+        <div class="container">
+            <h4 class="fw-black mb-1" style="font-size:1.5rem">Laundry<span style="color:var(--primary)">U9</span></h4>
+            <p class="text-muted fw-medium">Mitra terbaik kebersihan pakaian keluarga Anda.</p>
+            <p class="text-muted small mt-3">&copy; 2026 Laundry U9 — Built with Go 🚀</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {{block "scripts" .}}{{end}}
+</body>
+
+</html>
+{{end}}

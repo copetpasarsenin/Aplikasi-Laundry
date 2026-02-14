@@ -1,0 +1,43 @@
+{{define "content"}}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title" style="font-size:1.8rem"><i class="fas fa-tachometer-alt me-2"></i>Dashboard Saya</h2>
+        <p class="section-sub">Riwayat pesanan laundry Anda</p>
+    </div>
+
+    {{if .transactions}}
+    <div class="row g-3">
+        {{range .transactions}}
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h6 class="fw-bold mb-0">Pesanan #{{.ID}}</h6>
+                        <small class="text-muted">{{.CreatedAt.Format "02 Jan 2006"}}</small>
+                    </div>
+                    <span class="badge-status {{if eq .Status " pending"}}badge-pending{{else if eq .Status "process"
+                        }}badge-process{{else if eq .Status "done" }}badge-done{{else if eq .Status "taken"
+                        }}badge-taken{{else}}badge-cancelled{{end}}" style="font-size:0.7rem">
+                        {{if eq .Status "pending"}}⏳ Menunggu{{else if eq .Status "process"}}🧼 Proses{{else if eq
+                        .Status "done"}}✅ Selesai{{else if eq .Status "taken"}}👋 Diambil{{else}}❌ Batal{{end}}
+                    </span>
+                </div>
+                {{if .Service}}<p class="mb-2 fw-medium">{{.Service.Name}} × {{.Qty}}</p>{{end}}
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-black" style="color:var(--primary)">Rp {{printf "%.0f" .TotalPrice}}</span>
+                    <a href="/tracking?id={{.ID}}" class="btn btn-sm btn-primary-app">Detail →</a>
+                </div>
+            </div>
+        </div>
+        {{end}}
+    </div>
+    {{else}}
+    <div class="glass-card p-5 text-center">
+        <div style="font-size:3rem;margin-bottom:12px">📦</div>
+        <h5 class="fw-bold">Belum Ada Pesanan</h5>
+        <p class="text-muted mb-3">Yuk buat pesanan laundry pertama kamu!</p>
+        <a href="/" class="btn btn-primary-app">Mulai Laundry →</a>
+    </div>
+    {{end}}
+</div>
+{{end}}

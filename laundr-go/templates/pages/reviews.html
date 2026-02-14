@@ -1,0 +1,97 @@
+{{define "content"}}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title" style="font-size:1.8rem"><i class="fas fa-star me-2"></i>Review Pelanggan</h2>
+        <p class="section-sub">Feedback dari pelanggan kami</p>
+    </div>
+
+    <!-- Review Form -->
+    {{if .user}}
+    {{if .eligibleTransactions}}
+    <div class="glass-card p-4 mb-4">
+        <h5 class="fw-bold mb-3">Tulis Review</h5>
+        <form action="/review" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Pilih Pesanan</label>
+                <select name="transaction_id" class="form-select" required>
+                    <option value="">-- Pilih Pesanan --</option>
+                    {{range .eligibleTransactions}}
+                    <option value="{{.ID}}">Pesanan #{{.ID}} - {{if .Service}}{{.Service.Name}}{{end}}
+                        ({{.CreatedAt.Format "02 Jan 2006"}})</option>
+                    {{end}}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Rating</label>
+                <div class="d-flex gap-1" id="starContainer">
+                    {{range seq 5}}
+                    <label style="cursor:pointer;font-size:2rem;color:#e2e8f0;transition:color 0.2s" class="star-label"
+                        data-val="{{sub (add . 1) 0}}">★</label>
+                    {{end}}
+                </div>
+                <input type="hidden" name="rating" id="ratingInput" value="5" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Komentar</label>
+                <textarea name="comment" class="form-control" rows="3"
+                    placeholder="Bagikan pengalaman Anda..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-app"><i class="fas fa-paper-plane me-1"></i> Kirim
+                Review</button>
+        </form>
+    </div>
+    {{end}}
+    {{end}}
+
+    <!-- Reviews List -->
+    {{if .reviews}}
+    <div class="row g-4">
+        {{range .reviews}}
+        <div class="col-md-6 col-lg-4">
+            <div class="review-card h-100">
+                <div class="text-warning mb-3" style="font-size:1.2rem">
+                    {{range seq .Rating}}★ {{end}}{{range seq (sub 5 .Rating)}}☆ {{end}}
+                </div>
+                <p class="text-muted mb-4" style="line-height:1.8">"{{if .Comment}}{{.Comment}}{{else}}Pelayanan sangat
+                    memuaskan!{{end}}"</p>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar" style="background:rgba(99,102,241,0.1);color:var(--primary)">
+                        {{if .User}}{{slice .User.Name 0 1}}{{else}}U{{end}}
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0">{{if .User}}{{.User.Name}}{{else}}Pelanggan{{end}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{end}}
+    </div>
+    {{else}}
+    <div class="glass-card p-5 text-center">
+        <div style="font-size:3rem;margin-bottom:12px">💬</div>
+        <h5 class="fw-bold">Belum Ada Review</h5>
+        <p class="text-muted">Jadilah yang pertama memberikan review!</p>
+    </div>
+    {{end}}
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script>
+    document.querySelectorAll('.star-label').forEach((star, idx) => {
+        star.addEventListener('click', () => {
+            document.getElementById('ratingInput').value = idx + 1;
+            document.querySelectorAll('.star-label').forEach((s, i) => {
+                s.style.color = i <= idx ? '#f59e0b' : '#e2e8f0';
+            });
+        });
+        star.addEventListener('mouseenter', () => {
+            document.querySelectorAll('.star-label').forEach((s, i) => {
+                s.style.color = i <= idx ? '#f59e0b' : '#e2e8f0';
+            });
+        });
+    });
+    // Init all stars filled
+    document.querySelectorAll('.star-label').forEach(s => s.style.color = '#f59e0b');
+</script>
+{{end}}
